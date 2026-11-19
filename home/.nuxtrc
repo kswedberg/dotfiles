@@ -1,1 +1,5 @@
 telemetry.enabled=false
+updateCheck.latest="4.6.4"
+updateCheck.checkedAt=1794713603931
+updateCheck.packages.create-nuxt.latest="4.0.1"
+updateCheck.packages.create-nuxt.checkedAt=1793217420258
