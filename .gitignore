@@ -4,7 +4,6 @@ home/bin/*
 !home/bin/icons
 # Secrets
 .gnupg
-.npmrc
 .ssh
 .aws
 auth.json
@@ -22,6 +21,5 @@ home/Library
 
 # Other unnecessary
 home/.vim/bundle
-home/Caddyfile
 tmp/
 cache/

@@ -23,12 +23,22 @@ function setup() {
   reset=$(tput sgr0)
 
   rm ~/.zshrc
-  for file in $(find $DOTFILES/home -maxdepth 1)
+  for file in $(find "${DOTFILES}/home" "${DOTFILES}/secrets" -mindepth 1 -maxdepth 1)
   do
     if [[ ! "$file" =~ DS_Store ]]
     then
-      base=`basename $file`
-      ln -s $file "$HOME/$base"
+      base=$(basename "${file}")
+      dest="${HOME}/${base}"
+      if [[ -e "${dest}" || -L "${dest}" ]]; then
+        echo "\n${dest} already exists. Replace it with a symlink to ${file}? (y/N)"
+        read CONFIRM_REPLACE
+        if [[ "${CONFIRM_REPLACE}" != "y" ]]; then
+          echo "Leaving ${dest} in place."
+          continue
+        fi
+        rm -rf "${dest}"
+      fi
+      ln -s "${file}" "${dest}"
     fi
   done
 
@@ -39,7 +49,6 @@ function setup() {
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   fi
 
-  fi
   PATH="/opt/homebrew/bin:$PATH"
   if [[ ! -f /usr/local/bin/brew && -f /opt/homebrew/bin/brew ]]; then
     echo "Homebrew is installed at /opt/homebrew but not at /usr/local. Setting path to /opt/homebrew/bin for setup"
