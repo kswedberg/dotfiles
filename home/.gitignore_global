@@ -68,3 +68,5 @@ Thumbs.db
 gitignore
 .atomignore
 .ump.debug.json
+
+**/.claude/settings.local.json

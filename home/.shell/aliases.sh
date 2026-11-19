@@ -16,6 +16,8 @@
 # alias sa="alias > ~/dotfiles/.aliases"
 
 alias python="python3"
+alias pip="pipx"
+
 ####
 #### OVERRIDE standard shell commands
 ####
@@ -125,7 +127,6 @@ alias dcwd="docker compose --progress plain up -d --watch"
 # start the built image but FORCE A RECREATE first
 alias dcuf="docker compose --progress plain up -V --force-recreate"
 alias dcwf="docker compose --progress plain up -V --force-recreate --watch"
-
 # restart a built image (can be followed by name)
 alias dcrs="docker compose --progress plain restart"
 
@@ -151,6 +152,9 @@ alias dcps="docker compose ps"
 # Execute a command within the docker container
 # e.g. dce container_name npm install
 alias dce="docker compose exec"
+
+# Execute the claude command within the claude container
+alias dcecc="docker compose exec claude claude"
 
 ###############
 ### Node Package Managers
